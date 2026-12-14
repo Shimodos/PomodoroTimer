@@ -145,6 +145,30 @@ public sealed class TimerEngine
         Reset();
     }
 
+    /// <summary>
+    /// True when the reset button would start over from the first session: the current
+    /// phase is stopped at its full length, so a plain reset would change nothing, and
+    /// the run is past its first work session.
+    /// </summary>
+    public bool ResetRestartsRound =>
+        !IsRunning && _remaining == Total && (CompletedWork > 0 || Phase != TimerPhase.Work || IsFinished);
+
+    /// <summary>
+    /// The reset button. The first press restores the current phase; a press on a phase
+    /// that is already at its full length starts over from the first work session.
+    /// </summary>
+    public void ResetOrRestartRound()
+    {
+        if (!ResetRestartsRound)
+        {
+            Reset();
+            return;
+        }
+
+        ActivityLog.Write($"Restart round from {Phase} completed={CompletedWork}/{TotalSessions}");
+        NewRound();
+    }
+
     /// <summary>Forgets finished sessions and starts over from the first work session.</summary>
     public void NewRound()
     {

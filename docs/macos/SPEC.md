@@ -297,6 +297,12 @@ primary pill button (min width 150, height 48, corner radius 24, accent fill, wh
 with the play / pause / restart icon and the text from §6.1, round Skip button (icon `forward.end`, tooltip `Tip_Skip`).
 Disabled round buttons are drawn at reduced opacity.
 
+Reset works in two steps (`TimerEngine.resetOrRestartRound`). If the current phase is running or paused
+part-way, it returns the phase to its full length and keeps the finished sessions. If the phase is already
+stopped at its full length and the run is past the first work session (or finished, or on a break), it
+starts over from the first work session. The tooltip says which one the next press does: `Tip_Reset` or
+`Tip_RestartRound`.
+
 ### 7.6 Footer (hidden in compact mode)
 
 Cycle dots (8 pt, 4 pt gaps, filled = accent, current = 1.5 pt accent outline, empty = `TrackBrush`),

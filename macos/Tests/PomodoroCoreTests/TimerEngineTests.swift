@@ -299,4 +299,60 @@ struct TimerEngineTests {
         expectEqual(SessionText.minutesLeft(24 * 60 + 1, finished: false), 25)
         expectEqual(SessionText.minutesLeft(10, finished: true), 0)
     }
+
+    // MARK: - Reset button: phase first, then the whole run
+
+    @Test func testResetButtonOnFreshRunOnlyResets() {
+        let h = EngineHarness()
+        expectFalse(h.engine.resetRestartsRound)
+        h.engine.resetOrRestartRound()
+        expectEqual(h.engine.phase, .work)
+        expectEqual(h.engine.completedWork, 0)
+        expectFalse(h.log.contains { $0.hasPrefix("Restart round") })
+    }
+
+    @Test func testResetButtonOnTouchedPhaseKeepsSessions() {
+        let h = EngineHarness()
+        h.engine.skip()              // work 1 done -> short break
+        h.engine.skip()              // -> work 2
+        h.engine.start()
+        h.elapse(60)
+        expectFalse(h.engine.resetRestartsRound, "a running phase is reset first")
+        h.engine.resetOrRestartRound()
+        expectFalse(h.engine.isRunning)
+        expectEqual(h.engine.remaining, 25 * 60)
+        expectEqual(h.engine.completedWork, 1, "the first press keeps finished sessions")
+        expectTrue(h.engine.resetRestartsRound, "now a second press would start over")
+    }
+
+    @Test func testResetButtonOnUntouchedPhaseStartsOver() {
+        let h = EngineHarness()
+        h.engine.skip()              // work 1 done -> short break
+        h.engine.skip()              // -> work 2, untouched
+        expectTrue(h.engine.resetRestartsRound)
+        h.engine.resetOrRestartRound()
+        expectEqual(h.engine.phase, .work)
+        expectEqual(h.engine.completedWork, 0)
+        expectEqual(h.engine.filledInRound, 0)
+        expectEqual(h.log.last, "Restart round from Work completed=1/4")
+        expectFalse(h.engine.resetRestartsRound)
+    }
+
+    @Test func testResetButtonOnUntouchedBreakStartsOver() {
+        let h = EngineHarness()
+        h.engine.skip()              // -> short break, untouched
+        h.engine.resetOrRestartRound()
+        expectEqual(h.engine.phase, .work)
+        expectEqual(h.engine.completedWork, 0)
+    }
+
+    @Test func testResetButtonOnFinishedRunStartsOver() {
+        let h = EngineHarness { $0.totalSessions = 1 }
+        h.engine.skip()
+        expectTrue(h.engine.isFinished)
+        h.engine.resetOrRestartRound()
+        expectFalse(h.engine.isFinished)
+        expectEqual(h.engine.completedWork, 0)
+        expectEqual(h.engine.phase, .work)
+    }
 }

@@ -150,7 +150,7 @@ struct MainView: View {
     private var controls: some View {
         HStack(spacing: 14) {
             RoundIconButton(symbol: "arrow.counterclockwise", size: compact ? 40 : 48, enabled: vm.canReset,
-                            help: L.get("Tip_Reset"), action: vm.reset)
+                            help: L.get(vm.snap.resetRestartsRound ? "Tip_RestartRound" : "Tip_Reset"), action: vm.reset)
             PillButton(symbol: vm.snap.primaryIcon, title: vm.snap.primaryText,
                        minWidth: compact ? 110 : 150, height: compact ? 40 : 48, action: vm.togglePrimary)
             RoundIconButton(symbol: "forward.end.fill", size: compact ? 40 : 48, enabled: vm.canSkip,

@@ -37,6 +37,8 @@ final class MainViewModel: ObservableObject {
         /// Share of the active phase that is left (not the viewed one), for the status icons.
         var activeProgress: Double = 1
         var trayTooltip = ""
+        /// The reset button would start over from session 1 rather than reset the phase.
+        var resetRestartsRound = false
     }
 
     @Published private(set) var snap = Snapshot()
@@ -113,7 +115,7 @@ final class MainViewModel: ObservableObject {
     func reset() {
         guard canReset else { return }
         env.activityLog.write("UI: reset button")
-        engine.reset()
+        engine.resetOrRestartRound()
     }
 
     func skip() {
@@ -293,6 +295,7 @@ final class MainViewModel: ObservableObject {
         n.minutesLeft = SessionText.minutesLeft(remaining, finished: finished)
         n.activeProgress = finished || total <= 0 ? 0 : min(max(remaining / total, 0), 1)
         n.trayTooltip = SessionText.trayTooltip(phase: engine.phase, remaining: remaining, finished: finished, L)
+        n.resetRestartsRound = engine.resetRestartsRound
 
         snap = n
     }

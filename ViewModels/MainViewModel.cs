@@ -70,7 +70,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             _ => { ActivityLog.Write("UI: skip button"); _engine.Skip(); FollowEngine(); },
             _ => IsViewingActive && !_engine.IsFinished);
         ResetCommand = new RelayCommand(
-            _ => { ActivityLog.Write("UI: reset button"); _engine.Reset(); },
+            _ => { ActivityLog.Write("UI: reset button"); _engine.ResetOrRestartRound(); },
             _ => IsViewingActive);
         GoToActiveCommand = new RelayCommand(FollowEngine);
         IncreaseLoopsCommand = new RelayCommand(() => ChangeLoops(+1));
@@ -158,6 +158,9 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             _ => "Start_Long",
         })
         : Localizer.Get(_engine.IsRunning ? "Pause" : _engine.IsFinished ? "Restart" : "Start");
+
+    /// <summary>Says what the reset button does now: reset the phase or start over from session 1.</summary>
+    public string ResetTip => Localizer.Get(_engine.ResetRestartsRound ? "Tip_RestartRound" : "Tip_Reset");
 
     public string LoopsText => S.LimitSessions && S.TotalSessions > 0
         ? $"{S.TotalSessions} {Schedule.SessionsWord(S.TotalSessions)}"
@@ -432,6 +435,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
         OnPropertyChanged(nameof(PlayGlyph));
         OnPropertyChanged(nameof(PlayText));
+        OnPropertyChanged(nameof(ResetTip));
         OnPropertyChanged(nameof(CanEdit));
         OnPropertyChanged(nameof(IsWorkViewed));
         OnPropertyChanged(nameof(IsShortBreakViewed));

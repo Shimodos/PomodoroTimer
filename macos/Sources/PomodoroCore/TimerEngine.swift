@@ -180,6 +180,24 @@ public final class TimerEngine {
         reset()
     }
 
+    /// True when the reset button would start over from the first session: the current
+    /// phase is stopped at its full length, so a plain reset would change nothing, and
+    /// the run is past its first work session.
+    public var resetRestartsRound: Bool {
+        !isRunning && storedRemaining == total && (completedWork > 0 || phase != .work || isFinished)
+    }
+
+    /// The reset button. The first press restores the current phase; a press on a phase
+    /// that is already at its full length starts over from the first work session.
+    public func resetOrRestartRound() {
+        guard resetRestartsRound else {
+            reset()
+            return
+        }
+        log("Restart round from \(phase.rawValue) completed=\(completedWork)/\(totalSessions)")
+        newRound()
+    }
+
     /// Forgets finished sessions and starts over from the first work session.
     public func newRound() {
         completedWork = 0

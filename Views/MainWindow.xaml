@@ -137,7 +137,7 @@
 
         <!-- Controls -->
         <StackPanel x:Name="Controls" Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
-            <Button Style="{StaticResource RoundButton}" Content="&#xE72C;" ToolTip="{DynamicResource Tip_Reset}"
+            <Button Style="{StaticResource RoundButton}" Content="&#xE72C;" ToolTip="{Binding ResetTip}"
                     Command="{Binding ResetCommand}" />
             <Button x:Name="PlayButton" Style="{StaticResource PrimaryButton}" Command="{Binding ToggleCommand}" Margin="14,0">
                 <StackPanel Orientation="Horizontal">

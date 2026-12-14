@@ -10,6 +10,7 @@
     <sys:String x:Key="Tip_Minimize">Minimize</sys:String>
     <sys:String x:Key="Tip_Close">Close</sys:String>
     <sys:String x:Key="Tip_Reset">Reset</sys:String>
+    <sys:String x:Key="Tip_RestartRound">Start over from session 1</sys:String>
     <sys:String x:Key="Tip_Skip">Skip</sys:String>
     <sys:String x:Key="Tab_Work">Focus</sys:String>
     <sys:String x:Key="Tab_Short">Break</sys:String>

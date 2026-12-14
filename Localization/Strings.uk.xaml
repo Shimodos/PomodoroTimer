@@ -10,6 +10,7 @@
     <sys:String x:Key="Tip_Minimize">Згорнути</sys:String>
     <sys:String x:Key="Tip_Close">Закрити</sys:String>
     <sys:String x:Key="Tip_Reset">Скинути</sys:String>
+    <sys:String x:Key="Tip_RestartRound">Почати знову з першої сесії</sys:String>
     <sys:String x:Key="Tip_Skip">Пропустити</sys:String>
     <sys:String x:Key="Tab_Work">Фокус</sys:String>
     <sys:String x:Key="Tab_Short">Перерва</sys:String>
